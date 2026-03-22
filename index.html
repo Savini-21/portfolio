@@ -6,308 +6,1169 @@
     <title>Data Science & AI Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        bg: '#0B0B15',
+                        bg: '#060612',
+                        surface: '#0d0d1f',
                         neonBlue: '#00f3ff',
                         neonMagenta: '#bd00ff',
-                        glass: 'rgba(255, 255, 255, 0.03)',
-                        glassBorder: 'rgba(255, 255, 255, 0.08)',
+                        neonGreen: '#00ff88',
+                        accent: '#6366f1',
                     },
                     fontFamily: {
                         sans: ['Outfit', 'sans-serif'],
                         display: ['Orbitron', 'sans-serif'],
                     },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
                     keyframes: {
                         float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-18px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-40px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        glow: {
+                            '0%, 100%': { boxShadow: '0 0 10px rgba(0,243,255,0.3)' },
+                            '50%': { boxShadow: '0 0 30px rgba(0,243,255,0.8), 0 0 60px rgba(0,243,255,0.3)' },
+                        },
+                        typing: {
+                            '0%': { width: '0' },
+                            '100%': { width: '100%' },
+                        },
+                        blink: {
+                            '50%': { borderColor: 'transparent' },
+                        },
+                        barFill: {
+                            '0%': { width: '0%' },
+                        },
+                        scanline: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100vh)' },
                         }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'fade-up': 'fadeUp 0.6s ease forwards',
+                        'slide-in-left': 'slideInLeft 0.6s ease forwards',
+                        'glow': 'glow 2s ease-in-out infinite',
+                        'bar-fill': 'barFill 1.2s ease-out forwards',
+                        'scanline': 'scanline 8s linear infinite',
                     }
                 }
             }
         }
     </script>
     <style>
+        * { scroll-behavior: smooth; }
+
         body {
-            background-color: #0B0B15;
-            color: white;
+            background-color: #060612;
+            color: #e2e8f0;
             overflow-x: hidden;
         }
-        
-        /* Glassmorphism */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+        /* ─── Scrollbar ─── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #060612; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#00f3ff,#bd00ff); border-radius: 3px; }
+
+        /* ─── Glass ─── */
+        .glass {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+        .glass-strong {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.12);
         }
 
-        /* Neon Glows */
-        .text-glow-blue {
-            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+        /* ─── Gradient text ─── */
+        .gradient-text {
+            background: linear-gradient(135deg, #00f3ff 0%, #bd00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
-        .text-glow-magenta {
-            text-shadow: 0 0 10px rgba(189, 0, 255, 0.5), 0 0 20px rgba(189, 0, 255, 0.3);
-        }
-        .btn-glow-blue:hover {
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
-        }
-        .btn-glow-magenta:hover {
-            box-shadow: 0 0 20px rgba(189, 0, 255, 0.4);
-        }
-
-        /* Neural Network Animation */
-        .neural-network {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            perspective: 1000px;
-        }
-        .node {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            box-shadow: 0 0 15px var(--tw-shadow-color);
-        }
-        .connection {
-            position: absolute;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.5), transparent);
-            transform-origin: left center;
+        .gradient-text-green {
+            background: linear-gradient(135deg, #00f3ff 0%, #00ff88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        /* Background Grid */
+        /* ─── Shimmer button ─── */
+        .btn-shimmer {
+            background: linear-gradient(90deg, #00f3ff 0%, #6366f1 50%, #bd00ff 100%);
+            background-size: 200% auto;
+            transition: background-position 0.5s, box-shadow 0.3s;
+        }
+        .btn-shimmer:hover {
+            background-position: right center;
+            box-shadow: 0 0 30px rgba(0,243,255,0.5);
+        }
+
+        /* ─── Neon glow helpers ─── */
+        .glow-blue  { text-shadow: 0 0 10px rgba(0,243,255,0.7), 0 0 20px rgba(0,243,255,0.4); }
+        .glow-magenta { text-shadow: 0 0 10px rgba(189,0,255,0.7), 0 0 20px rgba(189,0,255,0.4); }
+        .border-glow-blue  { box-shadow: 0 0 20px rgba(0,243,255,0.25); }
+        .border-glow-magenta { box-shadow: 0 0 20px rgba(189,0,255,0.25); }
+
+        /* ─── Background grid ─── */
         .bg-grid {
-            background-size: 50px 50px;
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            background-size: 60px 60px;
+            background-image:
+                linear-gradient(to right,  rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+        }
+
+        /* ─── Scanline overlay ─── */
+        .scanline-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 50%, rgba(0,243,255,0.03) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+            z-index: 0;
+        }
+
+        /* ─── Particle canvas ─── */
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ─── Nav link underline ─── */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 1px;
+            background: #00f3ff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ─── Scroll reveal ─── */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* ─── Skill bar ─── */
+        .skill-bar-fill {
+            width: 0;
+            transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ─── Timeline ─── */
+        .timeline-line {
+            width: 2px;
+            background: linear-gradient(180deg, #00f3ff, #bd00ff, transparent);
+        }
+
+        /* ─── Typing cursor ─── */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: #00f3ff;
+            margin-left: 2px;
+            animation: blink 0.8s step-end infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ─── Card hover border gradient ─── */
+        .card-hover {
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, transparent, rgba(0,243,255,0), rgba(189,0,255,0));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            transition: background 0.4s ease;
+            pointer-events: none;
+        }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+        .card-hover:hover::before {
+            background: linear-gradient(135deg, rgba(0,243,255,0.6), rgba(189,0,255,0.6));
+        }
+
+        /* ─── Mobile menu ─── */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        #mobile-menu.open { max-height: 400px; }
+
+        /* ─── Stats counter ─── */
+        .stat-number { font-variant-numeric: tabular-nums; }
+
+        /* ─── Section number decoration ─── */
+        .section-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: #00f3ff;
+            opacity: 0.6;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-neonBlue selection:text-bg">
+<body class="antialiased">
 
-    <!-- Background Effects -->
-    <div class="fixed inset-0 z-[-1] bg-grid pointer-events-none"></div>
-    <div class="fixed top-0 left-1/4 w-96 h-96 bg-neonBlue/10 rounded-full blur-[128px] pointer-events-none"></div>
-    <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-neonMagenta/10 rounded-full blur-[128px] pointer-events-none"></div>
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass-card border-b border-white/5">
+    <!-- Ambient blobs -->
+    <div class="fixed top-0 left-1/4 w-[600px] h-[600px] bg-neonBlue/5 rounded-full blur-[160px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-0 right-1/4 w-[500px] h-[500px] bg-neonMagenta/5 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-accent/3 rounded-full blur-[180px] pointer-events-none -z-10"></div>
+
+    <!-- Background Grid -->
+    <div class="fixed inset-0 bg-grid opacity-50 pointer-events-none -z-10"></div>
+
+    <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="font-display font-bold text-2xl tracking-wider">
-                <span class="text-white">DATA</span><span class="text-neonBlue">.AI</span>
+            <!-- Logo -->
+            <a href="#hero" class="font-display font-bold text-xl tracking-wider group">
+                <span class="text-white group-hover:text-neonBlue transition-colors duration-300">DATA</span><span class="text-neonBlue">.AI</span>
+                <span class="ml-1 inline-block w-1.5 h-1.5 rounded-full bg-neonBlue animate-pulse"></span>
+            </a>
+
+            <!-- Desktop links -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-light tracking-wide text-gray-300">
+                <a href="#about"    class="nav-link hover:text-white transition-colors duration-200">About</a>
+                <a href="#projects" class="nav-link hover:text-white transition-colors duration-200">Projects</a>
+                <a href="#skills"   class="nav-link hover:text-white transition-colors duration-200">Skills</a>
+                <a href="#experience" class="nav-link hover:text-white transition-colors duration-200">Experience</a>
+                <a href="#contact"  class="px-5 py-2 btn-shimmer text-bg font-semibold rounded-full text-xs tracking-widest uppercase">
+                    Hire Me
+                </a>
             </div>
-            <div class="hidden md:flex space-x-8 text-sm font-light tracking-wide text-gray-300">
-                <a href="#projects" class="hover:text-neonBlue transition-colors duration-300">Projects</a>
-                <a href="#resume" class="hover:text-neonBlue transition-colors duration-300">Resume</a>
-                <a href="#github" class="hover:text-neonBlue transition-colors duration-300">Github</a>
-                <a href="#contact" class="px-4 py-2 border border-neonBlue/30 rounded text-neonBlue hover:bg-neonBlue/10 transition-all duration-300">Contact</a>
+
+            <!-- Mobile hamburger -->
+            <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2 group" aria-label="Toggle menu">
+                <span class="w-6 h-0.5 bg-white group-hover:bg-neonBlue transition-all duration-300 origin-center" id="bar1"></span>
+                <span class="w-4 h-0.5 bg-white group-hover:bg-neonBlue transition-all duration-300" id="bar2"></span>
+                <span class="w-6 h-0.5 bg-white group-hover:bg-neonBlue transition-all duration-300" id="bar3"></span>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="glass md:hidden border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-4 text-sm text-gray-300">
+                <a href="#about"      class="hover:text-neonBlue transition-colors" onclick="closeMobile()">About</a>
+                <a href="#projects"   class="hover:text-neonBlue transition-colors" onclick="closeMobile()">Projects</a>
+                <a href="#skills"     class="hover:text-neonBlue transition-colors" onclick="closeMobile()">Skills</a>
+                <a href="#experience" class="hover:text-neonBlue transition-colors" onclick="closeMobile()">Experience</a>
+                <a href="#contact"    class="hover:text-neonBlue transition-colors" onclick="closeMobile()">Contact</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center pt-20 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center w-full">
-            
-            <!-- Left Text -->
-            <div class="space-y-8 z-10">
-                <div class="inline-block px-3 py-1 rounded-full border border-neonMagenta/30 bg-neonMagenta/5 text-neonMagenta text-xs tracking-widest uppercase mb-2">
-                    Available for Research & Dev
+    <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+    <section id="hero" class="min-h-screen flex items-center pt-24 pb-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- Left -->
+            <div class="space-y-7 z-10">
+                <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-neonGreen animate-pulse"></span>
+                    <span class="text-xs tracking-[0.25em] uppercase text-neonGreen font-medium">Available for Research &amp; Dev</span>
                 </div>
-                <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight">
-                    Turning Data into <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue to-neonMagenta text-glow-blue">Intelligence.</span>
+
+                <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
+                    Turning Data<br>into
+                    <span class="gradient-text glow-blue"> Intelligence.</span>
                 </h1>
-                <p class="text-gray-400 text-lg md:text-xl max-w-lg font-light leading-relaxed">
-                    Final Year CS Undergrad specializing in <span class="text-white font-normal">LLMs</span> and <span class="text-white font-normal">Predictive Modeling</span>. Building the bridge between raw data and actionable future insights.
+
+                <p class="text-slate-400 text-lg leading-relaxed max-w-lg">
+                    Final Year CS Undergrad specializing in
+                    <span class="text-white font-medium">LLMs</span> and
+                    <span class="text-white font-medium">Predictive Modeling</span>.
+                    Building bridges between raw data and actionable future insights.
                 </p>
-                
-                <div class="flex flex-wrap gap-4 pt-4">
-                    <a href="#" class="group relative px-8 py-3 bg-neonBlue text-bg font-bold rounded overflow-hidden btn-glow-blue transition-all duration-300">
-                        <div class="absolute inset-0 w-full h-full bg-white/20 group-hover:translate-x-full transition-transform duration-500 ease-out -skew-x-12 -translate-x-full"></div>
-                        <span class="relative flex items-center gap-2">
-                            <i class="fab fa-github text-lg"></i> View GitHub
-                        </span>
+
+                <!-- Typed roles -->
+                <div class="flex items-center gap-2 text-neonBlue font-display text-sm tracking-wide">
+                    <i class="fas fa-terminal opacity-60"></i>
+                    <span id="typed-role"></span><span class="typing-cursor"></span>
+                </div>
+
+                <!-- CTA buttons -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="https://github.com" target="_blank" rel="noopener"
+                       class="group flex items-center gap-2 px-7 py-3 btn-shimmer text-bg font-bold rounded-full text-sm tracking-wide transition-all duration-300">
+                        <i class="fab fa-github text-lg"></i> View GitHub
                     </a>
-                    <a href="#" class="px-8 py-3 border border-white/20 hover:border-neonMagenta text-white rounded hover:text-neonMagenta btn-glow-magenta transition-all duration-300">
-                        Read Research
+                    <a href="#projects"
+                       class="flex items-center gap-2 px-7 py-3 glass border border-white/15 hover:border-neonMagenta/60 text-white hover:text-neonMagenta rounded-full text-sm tracking-wide transition-all duration-300">
+                        See Projects <i class="fas fa-arrow-down text-xs"></i>
                     </a>
+                </div>
+
+                <!-- Quick stats -->
+                <div class="flex flex-wrap gap-8 pt-4 border-t border-white/5">
+                    <div>
+                        <p class="stat-number text-2xl font-display font-bold text-white" data-count="3">0</p>
+                        <p class="text-xs text-gray-500 mt-0.5 tracking-wide">Years Coding</p>
+                    </div>
+                    <div>
+                        <p class="stat-number text-2xl font-display font-bold text-white" data-count="12">0</p>
+                        <p class="text-xs text-gray-500 mt-0.5 tracking-wide">Projects Built</p>
+                    </div>
+                    <div>
+                        <p class="stat-number text-2xl font-display font-bold text-white" data-count="5">0</p>
+                        <p class="text-xs text-gray-500 mt-0.5 tracking-wide">Papers Read</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Visual (Neural Network Animation) -->
-            <div class="relative h-[500px] w-full flex items-center justify-center animate-float">
-                <!-- Abstract 3D Brain/Network Representation -->
-                <div class="neural-network" id="neural-network">
-                    <!-- Nodes will be injected via JS for randomness -->
-                </div>
-                <!-- Glowing Core -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-neonBlue/20 to-neonMagenta/20 blur-[60px] rounded-full z-[-1]"></div>
+            <!-- Right – animated SVG neural net -->
+            <div class="relative flex items-center justify-center animate-float">
+                <div class="absolute w-72 h-72 bg-neonBlue/10 rounded-full blur-[80px]"></div>
+                <div class="absolute w-56 h-56 bg-neonMagenta/10 rounded-full blur-[60px] translate-x-10 translate-y-10"></div>
+                <canvas id="hero-canvas" width="480" height="480" class="relative z-10 max-w-full"></canvas>
             </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+            <span class="text-xs tracking-[0.2em] uppercase text-gray-400">Scroll</span>
+            <div class="w-0.5 h-10 bg-gradient-to-b from-neonBlue to-transparent"></div>
         </div>
     </section>
 
-    <!-- Tech Stack Bar -->
-    <div class="border-y border-white/5 bg-black/20 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto px-6 py-8">
-            <div class="flex flex-wrap justify-center md:justify-between items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-                <!-- Using FontAwesome/Text as placeholders for logos to ensure visibility without external assets -->
-                <div class="flex items-center gap-2 text-xl font-display hover:text-neonBlue transition-colors"><i class="fab fa-python fa-lg"></i> PYTHON</div>
-                <div class="flex items-center gap-2 text-xl font-display hover:text-orange-500 transition-colors"><i class="fas fa-fire fa-lg"></i> PYTORCH</div>
-                <div class="flex items-center gap-2 text-xl font-display hover:text-yellow-500 transition-colors"><i class="fas fa-brain fa-lg"></i> SCIKIT-LEARN</div>
-                <div class="flex items-center gap-2 text-xl font-display hover:text-blue-500 transition-colors"><i class="fab fa-docker fa-lg"></i> DOCKER</div>
-                <div class="flex items-center gap-2 text-xl font-display hover:text-white transition-colors"><i class="fas fa-database fa-lg"></i> SQL</div>
-            </div>
+    <!-- ══════════════════════════════ TECH STRIP ══════════════════════════════ -->
+    <div class="border-y border-white/5 glass overflow-hidden">
+        <div class="tech-marquee py-5 flex gap-16 items-center whitespace-nowrap">
+            <!-- duplicated for seamless loop -->
+            <template id="tech-items">
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-neonBlue transition-colors cursor-default"><i class="fab fa-python"></i> PYTHON</span>
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-orange-400 transition-colors cursor-default"><i class="fas fa-fire"></i> PYTORCH</span>
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-yellow-400 transition-colors cursor-default"><i class="fas fa-brain"></i> SCIKIT-LEARN</span>
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-sky-400 transition-colors cursor-default"><i class="fab fa-docker"></i> DOCKER</span>
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-green-400 transition-colors cursor-default"><i class="fas fa-database"></i> SQL</span>
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-neonMagenta transition-colors cursor-default"><i class="fas fa-cube"></i> TENSORFLOW</span>
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-purple-400 transition-colors cursor-default"><i class="fas fa-cloud"></i> AWS</span>
+                <span class="flex items-center gap-2 text-sm font-display text-gray-400 hover:text-white transition-colors cursor-default"><i class="fab fa-git-alt"></i> GIT</span>
+            </template>
         </div>
     </div>
 
-    <!-- Projects Grid -->
-    <section id="projects" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex items-end justify-between mb-12">
-                <div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold mb-2">Selected <span class="text-neonMagenta">Projects</span></h2>
-                    <p class="text-gray-400">Explorations in AI, Machine Learning, and Data Engineering.</p>
+    <!-- ══════════════════════════════ ABOUT ══════════════════════════════ -->
+    <section id="about" class="py-28 relative">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- Image / Avatar side -->
+            <div class="reveal-left relative flex justify-center">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <!-- Rotating border ring -->
+                    <div class="absolute inset-0 rounded-full border-2 border-dashed border-neonBlue/30 animate-[spin_20s_linear_infinite]"></div>
+                    <div class="absolute inset-4 rounded-full border border-neonMagenta/20 animate-[spin_15s_linear_infinite_reverse]"></div>
+                    <!-- Center avatar placeholder -->
+                    <div class="absolute inset-8 rounded-full glass-strong flex items-center justify-center overflow-hidden border border-white/10">
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-neonBlue/30 to-neonMagenta/30 flex items-center justify-center mb-3">
+                                <i class="fas fa-user-astronaut text-4xl text-white/80"></i>
+                            </div>
+                            <p class="font-display text-xs text-neonBlue tracking-widest">DATA.AI</p>
+                        </div>
+                    </div>
+                    <!-- Floating badges -->
+                    <div class="absolute -top-4 -right-4 glass px-3 py-1.5 rounded-full text-xs font-medium text-neonBlue border border-neonBlue/20 animate-float">
+                        <i class="fas fa-graduation-cap mr-1"></i> CS Undergrad
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 glass px-3 py-1.5 rounded-full text-xs font-medium text-neonMagenta border border-neonMagenta/20 animate-float" style="animation-delay:3s">
+                        <i class="fas fa-robot mr-1"></i> AI/ML
+                    </div>
                 </div>
-                <a href="#" class="hidden md:flex items-center gap-2 text-neonBlue hover:text-white transition-colors">View all projects <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                
-                <!-- Card 1 -->
-                <div class="glass-card p-8 rounded-2xl group hover:border-neonBlue/50 transition-all duration-300 hover:-translate-y-2">
-                    <div class="w-12 h-12 rounded-lg bg-neonBlue/10 flex items-center justify-center text-neonBlue mb-6 group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-robot text-2xl"></i>
-                    </div>
-                    <h3 class="font-display text-xl font-bold mb-3 group-hover:text-neonBlue transition-colors">LLM Hallucination Mitigation</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                        Developing a framework to detect and reduce hallucinated outputs in large language models using factual consistency checking and RAG.
-                    </p>
-                    <div class="flex gap-2 mb-6">
-                        <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">Python</span>
-                        <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">LangChain</span>
-                    </div>
-                    <a href="#" class="inline-flex items-center text-sm text-white hover:text-neonBlue transition-colors">
-                        View Case Study <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                    </a>
+            <!-- Text side -->
+            <div class="reveal space-y-6">
+                <div class="section-num">01 — ABOUT</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold">
+                    Hello, I'm a <span class="gradient-text">Data Scientist</span>
+                </h2>
+                <p class="text-slate-400 leading-relaxed">
+                    Passionate about extracting meaningful insights from complex datasets and deploying AI solutions that make a real-world impact. Currently in my final year of Computer Science, focused on Large Language Models and intelligent data pipelines.
+                </p>
+                <p class="text-slate-400 leading-relaxed">
+                    My work spans from building RAG-powered LLM applications to engineering real-time computer vision systems. I believe great AI isn't just about accuracy — it's about <span class="text-white">interpretability, reliability, and impact</span>.
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <span class="px-3 py-1 glass rounded-full text-xs border border-white/10 text-gray-300">🧠 LLM Research</span>
+                    <span class="px-3 py-1 glass rounded-full text-xs border border-white/10 text-gray-300">📊 Data Engineering</span>
+                    <span class="px-3 py-1 glass rounded-full text-xs border border-white/10 text-gray-300">👁 Computer Vision</span>
+                    <span class="px-3 py-1 glass rounded-full text-xs border border-white/10 text-gray-300">📈 Time-Series</span>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="glass-card p-8 rounded-2xl group hover:border-neonMagenta/50 transition-all duration-300 hover:-translate-y-2">
-                    <div class="w-12 h-12 rounded-lg bg-neonMagenta/10 flex items-center justify-center text-neonMagenta mb-6 group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-chart-line text-2xl"></i>
+                <a href="#contact" class="inline-flex items-center gap-2 text-neonBlue hover:text-white transition-colors text-sm font-medium group">
+                    Let's connect
+                    <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-200"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════ PROJECTS ══════════════════════════════ -->
+    <section id="projects" class="py-28 relative">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="reveal text-center mb-16">
+                <div class="section-num mb-3">02 — PROJECTS</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
+                    Selected <span class="gradient-text">Projects</span>
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Explorations in AI, Machine Learning, and Data Engineering. Each project is a story of a problem solved.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Project 1 -->
+                <div class="reveal card-hover glass rounded-2xl p-7 flex flex-col gap-5">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neonBlue/20 to-neonBlue/5 flex items-center justify-center text-neonBlue border border-neonBlue/15">
+                            <i class="fas fa-robot text-xl"></i>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="text-gray-500 hover:text-neonBlue transition-colors text-sm"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-gray-500 hover:text-neonBlue transition-colors text-sm"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
                     </div>
-                    <h3 class="font-display text-xl font-bold mb-3 group-hover:text-neonMagenta transition-colors">Stock Market Prediction</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                        Time-series forecasting model utilizing LSTM networks to predict short-term stock price movements with 85% directional accuracy.
-                    </p>
-                    <div class="flex gap-2 mb-6">
-                        <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">PyTorch</span>
-                        <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">Pandas</span>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">LLM Hallucination Mitigation</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Framework to detect and reduce hallucinated outputs in LLMs using factual consistency checking and retrieval-augmented generation.
+                        </p>
                     </div>
-                    <a href="#" class="inline-flex items-center text-sm text-white hover:text-neonMagenta transition-colors">
-                        View Case Study <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                    </a>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">LangChain</span>
+                        <span class="tech-badge">RAG</span>
+                    </div>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="glass-card p-8 rounded-2xl group hover:border-neonBlue/50 transition-all duration-300 hover:-translate-y-2">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-neonBlue/20 to-neonMagenta/20 flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-eye text-2xl"></i>
+                <!-- Project 2 – Featured -->
+                <div class="reveal card-hover glass rounded-2xl p-7 flex flex-col gap-5 md:col-span-2 lg:col-span-1 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 px-3 py-1 bg-neonMagenta/20 text-neonMagenta text-[10px] font-bold tracking-widest uppercase rounded-bl-xl border-l border-b border-neonMagenta/20">
+                        Featured
                     </div>
-                    <h3 class="font-display text-xl font-bold mb-3 group-hover:text-white transition-colors">Computer Vision Automation</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                        Automated quality control system for manufacturing lines using YOLOv8 for real-time object detection and defect classification.
-                    </p>
-                    <div class="flex gap-2 mb-6">
-                        <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">OpenCV</span>
-                        <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-300 border border-white/10">YOLO</span>
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neonMagenta/20 to-neonMagenta/5 flex items-center justify-center text-neonMagenta border border-neonMagenta/15">
+                            <i class="fas fa-chart-line text-xl"></i>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="text-gray-500 hover:text-neonMagenta transition-colors text-sm"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-gray-500 hover:text-neonMagenta transition-colors text-sm"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
                     </div>
-                    <a href="#" class="inline-flex items-center text-sm text-white hover:text-neonBlue transition-colors">
-                        View Case Study <i class="fas fa-external-link-alt ml-2 text-xs"></i>
-                    </a>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Stock Market Prediction</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Time-series forecasting with LSTM networks predicting short-term stock price movements — achieving 85% directional accuracy on test data.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="tech-badge">PyTorch</span>
+                        <span class="tech-badge">Pandas</span>
+                        <span class="tech-badge">LSTM</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="reveal card-hover glass rounded-2xl p-7 flex flex-col gap-5">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neonGreen/20 to-neonGreen/5 flex items-center justify-center text-neonGreen border border-neonGreen/15">
+                            <i class="fas fa-eye text-xl"></i>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="text-gray-500 hover:text-neonGreen transition-colors text-sm"><i class="fab fa-github"></i></a>
+                            <a href="#" class="text-gray-500 hover:text-neonGreen transition-colors text-sm"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Computer Vision Automation</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Automated quality control system for manufacturing lines using YOLOv8 for real-time object detection and defect classification.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="tech-badge">OpenCV</span>
+                        <span class="tech-badge">YOLOv8</span>
+                        <span class="tech-badge">Python</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="reveal card-hover glass rounded-2xl p-7 flex flex-col gap-5">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent/30 to-accent/5 flex items-center justify-center text-indigo-400 border border-indigo-500/15">
+                            <i class="fas fa-language text-xl"></i>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="text-gray-500 hover:text-indigo-400 transition-colors text-sm"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">NLP Sentiment Analysis</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Fine-tuned BERT model for multi-label sentiment classification on social media data, processing 10k+ tweets per second.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="tech-badge">HuggingFace</span>
+                        <span class="tech-badge">BERT</span>
+                        <span class="tech-badge">FastAPI</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="reveal card-hover glass rounded-2xl p-7 flex flex-col gap-5">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-500/5 flex items-center justify-center text-orange-400 border border-orange-500/15">
+                            <i class="fas fa-project-diagram text-xl"></i>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="text-gray-500 hover:text-orange-400 transition-colors text-sm"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Knowledge Graph Builder</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Automated knowledge graph construction from unstructured text using NER and relation extraction with Neo4j integration.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="tech-badge">SpaCy</span>
+                        <span class="tech-badge">Neo4j</span>
+                        <span class="tech-badge">NetworkX</span>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="reveal card-hover glass rounded-2xl p-7 flex flex-col gap-5">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-500/5 flex items-center justify-center text-rose-400 border border-rose-500/15">
+                            <i class="fas fa-heartbeat text-xl"></i>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="text-gray-500 hover:text-rose-400 transition-colors text-sm"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Medical Diagnosis AI</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            CNN-based image classifier for early disease detection in medical scans, achieving 94% accuracy on validation set.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="tech-badge">TensorFlow</span>
+                        <span class="tech-badge">CNN</span>
+                        <span class="tech-badge">Keras</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="reveal text-center mt-12">
+                <a href="https://github.com" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2 px-7 py-3 glass border border-white/10 hover:border-neonBlue/40 text-gray-300 hover:text-neonBlue rounded-full text-sm transition-all duration-300">
+                    <i class="fab fa-github"></i> View all on GitHub
+                    <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════ SKILLS ══════════════════════════════ -->
+    <section id="skills" class="py-28 relative">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="reveal text-center mb-16">
+                <div class="section-num mb-3">03 — SKILLS</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
+                    Technical <span class="gradient-text-green">Arsenal</span>
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Tools and technologies I work with to turn ideas into production-grade AI systems.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+
+                <!-- ML / AI -->
+                <div class="reveal glass rounded-2xl p-8">
+                    <div class="flex items-center gap-3 mb-7">
+                        <div class="w-8 h-8 rounded-lg bg-neonBlue/10 flex items-center justify-center text-neonBlue">
+                            <i class="fas fa-brain text-sm"></i>
+                        </div>
+                        <h3 class="font-display text-sm tracking-wide text-white">ML &amp; AI</h3>
+                    </div>
+                    <div class="space-y-5" id="ml-skills">
+                        <div class="skill-item" data-pct="90">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">PyTorch / TensorFlow</span><span class="text-neonBlue font-medium">90%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonBlue to-accent"></div></div>
+                        </div>
+                        <div class="skill-item" data-pct="85">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">Scikit-Learn</span><span class="text-neonBlue font-medium">85%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonBlue to-accent"></div></div>
+                        </div>
+                        <div class="skill-item" data-pct="80">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">HuggingFace Transformers</span><span class="text-neonBlue font-medium">80%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonBlue to-accent"></div></div>
+                        </div>
+                        <div class="skill-item" data-pct="75">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">LangChain / LlamaIndex</span><span class="text-neonBlue font-medium">75%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonBlue to-accent"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data & Engineering -->
+                <div class="reveal glass rounded-2xl p-8" style="transition-delay:0.15s">
+                    <div class="flex items-center gap-3 mb-7">
+                        <div class="w-8 h-8 rounded-lg bg-neonMagenta/10 flex items-center justify-center text-neonMagenta">
+                            <i class="fas fa-database text-sm"></i>
+                        </div>
+                        <h3 class="font-display text-sm tracking-wide text-white">Data &amp; Engineering</h3>
+                    </div>
+                    <div class="space-y-5" id="data-skills">
+                        <div class="skill-item" data-pct="95">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">Python / NumPy / Pandas</span><span class="text-neonMagenta font-medium">95%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonMagenta to-neonBlue"></div></div>
+                        </div>
+                        <div class="skill-item" data-pct="80">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">SQL / PostgreSQL</span><span class="text-neonMagenta font-medium">80%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonMagenta to-neonBlue"></div></div>
+                        </div>
+                        <div class="skill-item" data-pct="70">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">Docker / AWS</span><span class="text-neonMagenta font-medium">70%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonMagenta to-neonBlue"></div></div>
+                        </div>
+                        <div class="skill-item" data-pct="75">
+                            <div class="flex justify-between text-sm mb-1.5"><span class="text-gray-300">Spark / Data Pipelines</span><span class="text-neonMagenta font-medium">75%</span></div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-neonMagenta to-neonBlue"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tech icon grid -->
+            <div class="reveal grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-4 mt-10">
+                <div class="tech-icon-card" title="Python"><i class="fab fa-python text-2xl text-blue-400"></i><span>Python</span></div>
+                <div class="tech-icon-card" title="Docker"><i class="fab fa-docker text-2xl text-sky-400"></i><span>Docker</span></div>
+                <div class="tech-icon-card" title="Git"><i class="fab fa-git-alt text-2xl text-orange-500"></i><span>Git</span></div>
+                <div class="tech-icon-card" title="Linux"><i class="fab fa-linux text-2xl text-yellow-300"></i><span>Linux</span></div>
+                <div class="tech-icon-card" title="AWS"><i class="fab fa-aws text-2xl text-orange-400"></i><span>AWS</span></div>
+                <div class="tech-icon-card" title="Node.js"><i class="fab fa-node-js text-2xl text-green-400"></i><span>Node</span></div>
+                <div class="tech-icon-card" title="React"><i class="fab fa-react text-2xl text-cyan-400"></i><span>React</span></div>
+                <div class="tech-icon-card" title="Kaggle"><i class="fas fa-trophy text-2xl text-yellow-400"></i><span>Kaggle</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════ EXPERIENCE ══════════════════════════════ -->
+    <section id="experience" class="py-28 relative">
+        <div class="max-w-4xl mx-auto px-6">
+
+            <div class="reveal text-center mb-16">
+                <div class="section-num mb-3">04 — EXPERIENCE</div>
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
+                    My <span class="gradient-text">Journey</span>
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Academic achievements, research, and professional milestones.</p>
+            </div>
+
+            <div class="relative pl-8">
+                <!-- Vertical line -->
+                <div class="timeline-line absolute left-0 top-0 bottom-0"></div>
+
+                <!-- Item 1 -->
+                <div class="reveal relative mb-12">
+                    <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-neonBlue border-2 border-bg animate-glow"></div>
+                    <div class="glass rounded-2xl p-6 border border-white/5 hover:border-neonBlue/30 transition-all duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs px-2 py-0.5 rounded bg-neonBlue/10 text-neonBlue border border-neonBlue/15 font-medium tracking-wide">2024 — Present</span>
+                            <span class="text-xs text-gray-500">Research</span>
+                        </div>
+                        <h3 class="font-display text-base font-bold text-white mb-1">Final Year Research Project</h3>
+                        <p class="text-sm text-neonBlue/70 mb-3">University — Computer Science Department</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Leading research on LLM hallucination mitigation using RAG and factual consistency scoring. Presenting findings at the university AI symposium.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="reveal relative mb-12" style="transition-delay:0.1s">
+                    <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-neonMagenta border-2 border-bg"></div>
+                    <div class="glass rounded-2xl p-6 border border-white/5 hover:border-neonMagenta/30 transition-all duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs px-2 py-0.5 rounded bg-neonMagenta/10 text-neonMagenta border border-neonMagenta/15 font-medium tracking-wide">Summer 2023</span>
+                            <span class="text-xs text-gray-500">Internship</span>
+                        </div>
+                        <h3 class="font-display text-base font-bold text-white mb-1">Data Science Intern</h3>
+                        <p class="text-sm text-neonMagenta/70 mb-3">Tech Company — ML Division</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Developed predictive models for customer churn and built ETL pipelines processing 50GB+ daily data. Reduced model inference time by 40%.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="reveal relative mb-12" style="transition-delay:0.2s">
+                    <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-neonGreen border-2 border-bg"></div>
+                    <div class="glass rounded-2xl p-6 border border-white/5 hover:border-neonGreen/30 transition-all duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs px-2 py-0.5 rounded bg-neonGreen/10 text-neonGreen border border-neonGreen/15 font-medium tracking-wide">2022</span>
+                            <span class="text-xs text-gray-500">Achievement</span>
+                        </div>
+                        <h3 class="font-display text-base font-bold text-white mb-1">Kaggle Competition — Top 5%</h3>
+                        <p class="text-sm text-neonGreen/70 mb-3">Global Competition — 4,000+ Participants</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Placed in the top 5% in a tabular data prediction challenge, leveraging ensemble methods and advanced feature engineering.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="reveal relative" style="transition-delay:0.3s">
+                    <div class="absolute -left-[37px] w-4 h-4 rounded-full bg-accent border-2 border-bg"></div>
+                    <div class="glass rounded-2xl p-6 border border-white/5 hover:border-accent/30 transition-all duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs px-2 py-0.5 rounded bg-accent/10 text-indigo-400 border border-accent/15 font-medium tracking-wide">2021</span>
+                            <span class="text-xs text-gray-500">Education</span>
+                        </div>
+                        <h3 class="font-display text-base font-bold text-white mb-1">BSc Computer Science</h3>
+                        <p class="text-sm text-indigo-400/70 mb-3">University — Expected 2025</p>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Specializing in Artificial Intelligence and Machine Learning. Dean's List 2022 &amp; 2023. Final GPA: 3.8/4.0.
+                        </p>
+                    </div>
                 </div>
 
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="border-t border-white/5 py-12 mt-12">
-        <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
-            <p>&copy; 2025 Data Science Portfolio. Designed with <span class="text-neonMagenta">♥</span> and Code.</p>
+    <!-- ══════════════════════════════ CONTACT ══════════════════════════════ -->
+    <section id="contact" class="py-28 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+
+            <div class="reveal mb-12">
+                <div class="section-num mb-3">05 — CONTACT</div>
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">
+                    Let's Build <span class="gradient-text">Something</span><br>Extraordinary.
+                </h2>
+                <p class="text-slate-400 max-w-lg mx-auto text-lg leading-relaxed">
+                    Open for research collaborations, internship opportunities, and interesting data challenges. Reach out — I respond fast.
+                </p>
+            </div>
+
+            <div class="reveal flex flex-wrap justify-center gap-4 mb-16">
+                <a href="mailto:hello@example.com"
+                   class="group flex items-center gap-3 px-7 py-3.5 btn-shimmer text-bg font-bold rounded-full text-sm tracking-wide transition-all duration-300">
+                    <i class="fas fa-envelope text-lg"></i>
+                    Send Email
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener"
+                   class="flex items-center gap-3 px-7 py-3.5 glass border border-white/15 hover:border-neonBlue/50 text-white rounded-full text-sm tracking-wide transition-all duration-300">
+                    <i class="fab fa-linkedin text-lg text-neonBlue"></i>
+                    LinkedIn
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener"
+                   class="flex items-center gap-3 px-7 py-3.5 glass border border-white/15 hover:border-white/40 text-white rounded-full text-sm tracking-wide transition-all duration-300">
+                    <i class="fab fa-github text-lg"></i>
+                    GitHub
+                </a>
+            </div>
+
+            <!-- Contact cards -->
+            <div class="reveal grid sm:grid-cols-3 gap-4 text-left">
+                <div class="glass rounded-2xl p-6 border border-white/5 hover:border-neonBlue/20 transition-all duration-300 group">
+                    <div class="w-10 h-10 rounded-xl bg-neonBlue/10 flex items-center justify-center text-neonBlue mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-1 tracking-wide uppercase">Location</p>
+                    <p class="text-white font-medium text-sm">Remote / Global</p>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-white/5 hover:border-neonMagenta/20 transition-all duration-300 group">
+                    <div class="w-10 h-10 rounded-xl bg-neonMagenta/10 flex items-center justify-center text-neonMagenta mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-1 tracking-wide uppercase">Response Time</p>
+                    <p class="text-white font-medium text-sm">Within 24 Hours</p>
+                </div>
+                <div class="glass rounded-2xl p-6 border border-white/5 hover:border-neonGreen/20 transition-all duration-300 group">
+                    <div class="w-10 h-10 rounded-xl bg-neonGreen/10 flex items-center justify-center text-neonGreen mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-1 tracking-wide uppercase">Availability</p>
+                    <p class="text-white font-medium text-sm">Open to Work</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+    <footer class="border-t border-white/5 py-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-sm">
+            <div class="font-display font-bold text-lg">
+                <span class="text-white">DATA</span><span class="text-neonBlue">.AI</span>
+            </div>
+            <p>&copy; 2025 Data Science Portfolio. Crafted with <span class="text-neonMagenta">♥</span> and Code.</p>
+            <div class="flex gap-4">
+                <a href="https://github.com"   target="_blank" rel="noopener" class="hover:text-neonBlue transition-colors"><i class="fab fa-github text-lg"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="hover:text-neonBlue transition-colors"><i class="fab fa-linkedin text-lg"></i></a>
+                <a href="https://twitter.com"  target="_blank" rel="noopener" class="hover:text-neonBlue transition-colors"><i class="fab fa-twitter text-lg"></i></a>
+            </div>
         </div>
     </footer>
 
+    <!-- ══════════════════════════════ INLINE STYLES ══════════════════════════════ -->
+    <style>
+        .tech-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+        .tech-icon-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 0.5rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 1rem;
+            cursor: default;
+            transition: all 0.3s ease;
+        }
+        .tech-icon-card:hover {
+            border-color: rgba(0,243,255,0.3);
+            background: rgba(0,243,255,0.05);
+            transform: translateY(-4px);
+        }
+        .tech-icon-card span {
+            font-size: 0.65rem;
+            color: #64748b;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Marquee animation — content is duplicated once in JS so -50% = one full copy */
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .tech-marquee { animation: marquee 30s linear infinite; }
+        .tech-marquee:hover { animation-play-state: paused; }
+    </style>
+
+    <!-- ══════════════════════════════ SCRIPTS ══════════════════════════════ -->
     <script>
-        // Simple script to generate the "Neural Network" visualization
-        const container = document.getElementById('neural-network');
-        const nodeCount = 20;
-        const nodes = [];
+    (() => {
+        'use strict';
 
-        // Create Nodes
-        for (let i = 0; i < nodeCount; i++) {
-            const node = document.createElement('div');
-            node.classList.add('node');
-            
-            // Random positions within the container
-            const x = Math.random() * 100;
-            const y = Math.random() * 100;
-            const size = Math.random() * 6 + 4;
-            const color = Math.random() > 0.5 ? '#00f3ff' : '#bd00ff';
-            
-            node.style.left = `${x}%`;
-            node.style.top = `${y}%`;
-            node.style.width = `${size}px`;
-            node.style.height = `${size}px`;
-            node.style.backgroundColor = color;
-            node.style.boxShadow = `0 0 10px ${color}`;
-            node.style.opacity = Math.random() * 0.5 + 0.5;
-            
-            // Animation delay for pulsing
-            node.style.animation = `pulse ${Math.random() * 3 + 2}s infinite`;
-
-            container.appendChild(node);
-            nodes.push({x, y, element: node});
-        }
-
-        // Create Connections (simple lines using SVG would be better, but CSS rotation works for simple demo)
-        // For this high-fidelity demo, we'll just keep the nodes floating to keep DOM light, 
-        // or add a few static lines for effect.
-        
-        for (let i = 0; i < 15; i++) {
-            const line = document.createElement('div');
-            line.classList.add('connection');
-            
-            const startNode = nodes[Math.floor(Math.random() * nodes.length)];
-            const endNode = nodes[Math.floor(Math.random() * nodes.length)];
-            
-            // Calculate distance and angle
-            // Note: This is a rough approximation for the visual effect
-            const length = Math.sqrt(Math.pow(endNode.x - startNode.x, 2) + Math.pow(endNode.y - startNode.y, 2));
-            
-            if (length < 30) { // Only connect close nodes
-                line.style.width = `${length}%`;
-                line.style.left = `${startNode.x}%`;
-                line.style.top = `${startNode.y}%`;
-                
-                // Rotation calculation is complex in % based layout without JS math on pixels, 
-                // so we'll skip dynamic lines for this static file generation to ensure it doesn't break layout.
-                // Instead, we will rely on the glowing nodes for the "Data Points" look.
+        /* ─── Navbar scroll effect ─── */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('glass', 'border-b', 'border-white/5', 'shadow-lg');
+            } else {
+                navbar.classList.remove('glass', 'border-b', 'border-white/5', 'shadow-lg');
             }
+        }, { passive: true });
+
+        /* ─── Mobile menu ─── */
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        let menuOpen = false;
+
+        hamburger.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open', menuOpen);
+            bar1.style.transform = menuOpen ? 'translateY(8px) rotate(45deg)' : '';
+            bar2.style.opacity  = menuOpen ? '0' : '1';
+            bar3.style.transform = menuOpen ? 'translateY(-8px) rotate(-45deg)' : '';
+        });
+
+        window.closeMobile = () => {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            bar1.style.transform = '';
+            bar2.style.opacity   = '1';
+            bar3.style.transform = '';
+        };
+
+        /* ─── Typed role animation ─── */
+        const roles = ['Data Scientist', 'ML Engineer', 'LLM Researcher', 'AI Builder'];
+        const typedEl = document.getElementById('typed-role');
+        let roleIdx = 0, charIdx = 0, deleting = false;
+        function typeRole() {
+            const current = roles[roleIdx];
+            if (!deleting) {
+                typedEl.textContent = current.slice(0, ++charIdx);
+                if (charIdx === current.length) { deleting = true; setTimeout(typeRole, 1800); return; }
+            } else {
+                typedEl.textContent = current.slice(0, --charIdx);
+                if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
+            }
+            setTimeout(typeRole, deleting ? 60 : 110);
         }
+        typeRole();
+
+        /* ─── Tech marquee setup (duplicate items for seamless loop) ─── */
+        const marquee = document.querySelector('.tech-marquee');
+        const tmpl = document.getElementById('tech-items');
+        if (tmpl && marquee) {
+            const clone = tmpl.content.cloneNode(true);
+            const clone2 = tmpl.content.cloneNode(true);
+            marquee.appendChild(clone);
+            marquee.appendChild(clone2);
+        }
+
+        /* ─── Particle canvas background ─── */
+        const pCanvas = document.getElementById('particle-canvas');
+        const pCtx = pCanvas.getContext('2d');
+        let pW, pH;
+        const particles = [];
+        const PARTICLE_COUNT = 80;
+        const MAX_DIST = 120;
+
+        function resizeParticleCanvas() {
+            pW = pCanvas.width  = window.innerWidth;
+            pH = pCanvas.height = window.innerHeight;
+        }
+        resizeParticleCanvas();
+        window.addEventListener('resize', resizeParticleCanvas, { passive: true });
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push({
+                x:  Math.random() * pW,
+                y:  Math.random() * pH,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                r:  Math.random() * 2 + 1,
+                c:  Math.random() > 0.5 ? '#00f3ff' : '#bd00ff',
+            });
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, pW, pH);
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > pW) p.vx *= -1;
+                if (p.y < 0 || p.y > pH) p.vy *= -1;
+
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                pCtx.fillStyle = p.c;
+                pCtx.globalAlpha = 0.45;
+                pCtx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+                    const dx = p.x - q.x, dy = p.y - q.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < MAX_DIST) {
+                        pCtx.beginPath();
+                        pCtx.moveTo(p.x, p.y);
+                        pCtx.lineTo(q.x, q.y);
+                        pCtx.strokeStyle = p.c;
+                        pCtx.globalAlpha = (1 - dist / MAX_DIST) * 0.15;
+                        pCtx.lineWidth = 0.6;
+                        pCtx.stroke();
+                    }
+                }
+            }
+            pCtx.globalAlpha = 1;
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* ─── Hero canvas – neural network ─── */
+        const hCanvas = document.getElementById('hero-canvas');
+        const hCtx    = hCanvas.getContext('2d');
+        const HERO_W = 480, HERO_H = 480;
+        const LAYERS  = [4, 6, 6, 4];
+        const hNodes  = [];
+
+        LAYERS.forEach((count, li) => {
+            for (let ni = 0; ni < count; ni++) {
+                hNodes.push({
+                    x: (li + 1) * HERO_W / (LAYERS.length + 1),
+                    y: (ni + 1) * HERO_H / (count + 1),
+                    layer: li,
+                    idx: ni,
+                    pulse: Math.random() * Math.PI * 2,
+                });
+            }
+        });
+
+        let hT = 0;
+        function animateHero() {
+            hCtx.clearRect(0, 0, HERO_W, HERO_H);
+            hT += 0.015;
+
+            // Connections
+            for (let i = 0; i < hNodes.length; i++) {
+                for (let j = 0; j < hNodes.length; j++) {
+                    if (hNodes[j].layer !== hNodes[i].layer + 1) continue;
+                    const a = hNodes[i], b = hNodes[j];
+                    const alpha = (Math.sin(hT + a.pulse) * 0.5 + 0.5) * 0.35;
+                    const grad = hCtx.createLinearGradient(a.x, a.y, b.x, b.y);
+                    grad.addColorStop(0, `rgba(0,243,255,${alpha})`);
+                    grad.addColorStop(1, `rgba(189,0,255,${alpha})`);
+                    hCtx.beginPath();
+                    hCtx.moveTo(a.x, a.y);
+                    hCtx.lineTo(b.x, b.y);
+                    hCtx.strokeStyle = grad;
+                    hCtx.lineWidth = 0.8;
+                    hCtx.stroke();
+                }
+            }
+
+            // Nodes
+            hNodes.forEach(n => {
+                const glow = Math.sin(hT + n.pulse) * 0.5 + 0.5;
+                const r = 5 + glow * 3;
+                const color = n.layer % 2 === 0 ? '0,243,255' : '189,0,255';
+                const radGrad = hCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 3);
+                radGrad.addColorStop(0, `rgba(${color},${0.8 + glow * 0.2})`);
+                radGrad.addColorStop(1, `rgba(${color},0)`);
+                hCtx.beginPath();
+                hCtx.arc(n.x, n.y, r * 3, 0, Math.PI * 2);
+                hCtx.fillStyle = radGrad;
+                hCtx.fill();
+                hCtx.beginPath();
+                hCtx.arc(n.x, n.y, r, 0, Math.PI * 2);
+                hCtx.fillStyle = `rgba(${color},1)`;
+                hCtx.fill();
+            });
+
+            requestAnimationFrame(animateHero);
+        }
+        animateHero();
+
+        /* ─── Counter animation ─── */
+        function animateCounter(el, target) {
+            let start = 0;
+            const duration = 1500;
+            const startTime = performance.now();
+            function step(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(eased * target) + '+';
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        /* ─── Intersection Observer for reveal + skill bars + counters ─── */
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const skillSections = document.querySelectorAll('#ml-skills, #data-skills');
+        const statEls = document.querySelectorAll('[data-count]');
+
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    revealObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach(el => revealObs.observe(el));
+
+        // Skill bars
+        const skillObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.skill-item').forEach(item => {
+                        const pct = item.dataset.pct;
+                        const bar = item.querySelector('.skill-bar-fill');
+                        if (bar) bar.style.width = pct + '%';
+                    });
+                    skillObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        skillSections.forEach(s => skillObs.observe(s));
+
+        // Counters
+        const counterObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    animateCounter(e.target, parseInt(e.target.dataset.count));
+                    counterObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.8 });
+        statEls.forEach(el => counterObs.observe(el));
+
+        /* ─── Active nav link highlight on scroll ─── */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        let activeSection = '';
+        const sectionObs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting && e.target.id !== activeSection) {
+                    activeSection = e.target.id;
+                    navLinks.forEach(l => {
+                        l.classList.toggle('text-neonBlue', l.getAttribute('href') === '#' + activeSection);
+                        l.classList.toggle('text-gray-300', l.getAttribute('href') !== '#' + activeSection);
+                    });
+                }
+            });
+        }, { threshold: 0.4 });
+        sections.forEach(s => sectionObs.observe(s));
+
+    })();
     </script>
 </body>
 </html>
